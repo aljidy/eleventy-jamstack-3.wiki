@@ -199,7 +199,7 @@ instead of:
 
 `....netlify.app/blog/2021-02-23-first_blog_post/`
 
-*Note: `{{slug}}` is the url-sage version of the post's `title` (e.g. replaces spaces with _s etc.)*
+*Note: `{{slug}}` is the url-safe version of the post's `title` (e.g. replaces spaces with _s etc.)*
 
 
 ---
