@@ -220,5 +220,68 @@ Brillant, now we just need to an authentication solution so we can log in to the
 
 ## Add Authentication
 
- Taken from this [section in the docs](https://www.netlifycms.org/docs/add-to-your-site/#app-file-structure), it should contain:
+ Taken from this [section in the docs](https://www.netlifycms.org/docs/add-to-your-site/#authentication), we need to add an authentication solution so that we can access the CMS Ui/admin section of our site (we don't want just anyway to be able to get in.
 
+You can find all these settings at `https://app.netlify.com/sites/YOUR_SITE_NAME/settings/identity`
+
+Steps from the docs: 
+
+> From your site dashboard on Netlify: 
+> 
+> 1. Go to Settings > Identity, and select Enable Identity service. 
+> 2. Under Registration preferences, select Open or Invite only. In most cases, you want only invited users to access your CMS, but if you're just experimenting, you can leave it open for convenience.
+> 3. If you'd like to allow one-click login with services like Google and GitHub, check the boxes next to the services you'd like to use, under External providers.
+> 4. Scroll down to Services > Git Gateway, and click Enable Git Gateway. This authenticates with your Git host and generates an API access token. In this case, we're leaving the Roles field blank, which means any logged in user may access the CMS. For information on changing this, check the Netlify Identity documentation.
+
+
+#### Important points:
+
+- Enabling external providers allows you to add login accounts more easily 
+- Git Gatway allows Netlify CMS to commit code (the CMS content/posts/pages) on your behalf
+
+
+## Adding the Identity Widget 
+
+So we've set up the config for Authenication, we need to enable the frontend to talk to the backend.
+Netlify has made this easy for us, we just need to drop some JS into a couple pages. 
+
+The JS tag - `  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>`
+
+- Add the JS script tag to the head of your `admin/index.html` page, the HTML will probably end up looking like this:
+
+```
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Manager</title>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+  <!-- Include the script that builds the page and powers Netlify CMS -->
+  <script src="https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js"></script>
+</body>
+</html>
+```
+- Add the JS script to the head tag of your base template so the idnentiy widget is include everywhere
+	- This layout/template is found `_includes/layouts/base.njk`, it serves as the base template for every page on your site 
+
+	
+- We also need to add a bit of javascript to just before the `</body>` on the base template page(`_includes/layouts/base.njk`) to handle what happens once our external provider authenticates us (it will redirect us to the `/admin` page)
+  -  The reason why it's placed towards the bottom of the page (rather than in the `head`), is so that it doesn't slow down the loading of any other resouces on the page ([read more here if this interesting](https://www.searchenginejournal.com/identify-reduce-render-blocking-resources/316365/))
+
+  
+```
+<script>
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", user => {
+      if (!user) {
+        window.netlifyIdentity.on("login", () => {
+          document.location.href = "/admin/";
+        });
+      }
+    });
+  }
+</script>
+```	
