@@ -25,6 +25,7 @@ In your 11ty config JS file `.eleventy.js`:
 - find the `eleventyConfig.addLayoutAlias("post", "layouts/post.njk");` line that should already be there 
 	- Copy that line and paste it below, rename the it so the layout alias is blog and so is the layout name, like so:
 	- `    eleventyConfig.addLayoutAlias("blog", "layouts/blog.njk");`
+	- We'll need to also create this new layout, for now, make a copy of `layouts/post.njk` and rename to `blog.njk`
 
 
 *Right that's the weird bits out of the way, now we'll be going summarising the docs*
@@ -285,3 +286,18 @@ The JS tag - `  <script src="https://identity.netlify.com/v1/netlify-identity-wi
   }
 </script>
 ```	
+
+So that's all the setup, now to add some content and test everything works! 
+
+## Adding content via the CMS 
+
+**We'll need to be running on the Netlify site for this so make sure you've committed and pushed all your changes**
+
+- Navigate to your CMS UI, at the /admin page, you should see a list of your collections, so far we've only added **Blog** so that's all there will be for now. 
+- If you start creating a new blog, you'll have to fill in all these field are required by default so you will have to fill them in for now (we will revisit that later) 
+- You can publish this post and it will now be available for a page to display on your site. 
+
+**So where is the blog/post we just wrote stored?**
+
+If you check your repo on github.com (or fetch changes into your local repo using Github Desktop or Git CLI), you will see there's now a new commit that has been made for you, it will be in the format: 
+
