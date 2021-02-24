@@ -68,7 +68,7 @@ backend:
 ```  
 
 **Make sure to change the branch value from master to main if that's what branch Netlify is listening to**
-(you can find it in your site settings under the deploy section, should be under this URL `https://app.netlify.com/sites/YOUR-SITE-NAME/settings/deploys`, where `YOUR-SITE-NAME` is something like `eloquent-wescoff-de8cf2
+(you can find it in your site settings under the deploy section, should be under this URL `https://app.netlify.com/sites/YOUR-SITE-NAME/settings/deploys`, where `YOUR-SITE-NAME` is something like `eloquent-wescoff-de8cf2`
 
 ### Checking everything works at this point 
 
