@@ -210,3 +210,15 @@ instead of:
 This will just add the `tags: blog` field to each post. This wasn't covered in the lesson but this allows us to reference all of these posts as a collective, more on this later. 
 
 
+#### Checking everything works at this point 
+Similarily to before, it's good idea to check that this has been added correctly. 
+Visit your `/admin` page on your site again (either locally or on Netlify) and you should see that it won't be asking for `collections` anymore and you should be shown a page that says **Netlify CMS** now. 
+
+Brillant, now we just need to an authentication solution so we can log in to the admin area of the site!
+
+---
+
+## Add Authentication
+
+ Taken from this [section in the docs](https://www.netlifycms.org/docs/add-to-your-site/#app-file-structure), it should contain:
+
