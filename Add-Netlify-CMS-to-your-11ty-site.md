@@ -160,7 +160,7 @@ collections:
     slug: "{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md - **
     fields: # The fields for each document, usually in front matter
       - {label: "Layout", name: "layout", widget: "hidden", default: "blog"}
-      - {label: "Tags", name: "tags", widget: "hidden", default: "blog"}  # - **
+      - {label: "Tags", name: "tags", widget: "hidden", default: "blog"}  # - ** - This is optional
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Publish Date", name: "date", widget: "datetime"}
       - {label: "Featured Image", name: "thumbnail", widget: "image"}
@@ -177,15 +177,36 @@ You can see in the code above a couple propteries were add/changed from their va
 
 The folder is used for the URL so this changes our posts to have this nicer shorter urls like so: 
 
-`....netlify.app/blog/2021-02-23-manual_add/`
+`....netlify.app/blog/2021-02-23-first_blog_post/`
 
 instead of 
 
-`....netlify.app/_posts/blog/2021-02-23-manual_add/`.
+`....netlify.app/_posts/blog/2021-02-23-first_blog_post/`.
 
 Also means our folder structure is simpler too.
 
 **You can keep it using the other way if you would prefer**
 
 ----
+
+- `slug: "{{slug}}"` rather than `slug: "{{year}}-{{month}}-{{day}}-{{slug}}"`
+
+So this `slug:` needs to be unique and is used for the filenames which will contain these posts. They are also used for URLs so the page urls end looking like: 
+
+`....netlify.app/blog/first_blog_post/`
+
+instead of: 
+
+`....netlify.app/blog/2021-02-23-first_blog_post/`
+
+*Note: `{{slug}}` is the url-sage version of the post's `title` (e.g. replaces spaces with _s etc.)*
+
+
+---
+
+- Added a new field for the posts, `      - {label: "Tags", name: "tags", widget: "hidden", default: "blog"}`
+
+
+This will just add the `tags: blog` field to each post. This wasn't covered in the lesson but this allows us to reference all of these posts as a collective, more on this later. 
+
 
