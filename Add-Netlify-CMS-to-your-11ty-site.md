@@ -142,6 +142,50 @@ config should have required property 'media_library'
 
 ----
 
+
 ### Adding a collection to organise groups of pages
 
+Netlify CMS sorts each collection of pages/content in discrete sections called `collections`, we're going to go with the simple example of blog posts to follow the [**collections** section of the docs](https://www.netlifycms.org/docs/add-to-your-site/#collections).
+
+- In your `admin/config.yml` file add this *with the indentation*:
+
+**Note, this varies *slightly* from the docs, the differences will be explain below**
+
+```
+collections:
+  - name: "blog" # Used in routes, e.g., /admin/collections/blog
+    label: "Blog" # Used in the UI
+    folder: "blog" # The path to the folder where the documents are stored  - **
+    create: true # Allow users to create new documents in this collection
+    slug: "{{slug}}" # Filename template, e.g., YYYY-MM-DD-title.md - **
+    fields: # The fields for each document, usually in front matter
+      - {label: "Layout", name: "layout", widget: "hidden", default: "blog"}
+      - {label: "Tags", name: "tags", widget: "hidden", default: "blog"}  # - **
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Publish Date", name: "date", widget: "datetime"}
+      - {label: "Featured Image", name: "thumbnail", widget: "image"}
+      - {label: "Rating (scale of 1-5)", name: "rating", widget: "number"}
+      - {label: "Body", name: "body", widget: "markdown"}
+```
+
+All theses fields are explained well in the docs, [strongly suggest you check there for what each of these properties do](https://www.netlifycms.org/docs/add-to-your-site/#collections) but the ones marked with ` - **`, I changed for the following reasons 
+
+#### Differences to docs (` - **`)
+You can see in the code above a couple propteries were add/changed from their values in the docs. 
+
+- `folder: "blog"` rather than `folder: "_posts/blog"`
+
+The folder is used for the URL so this changes our posts to have this nicer shorter urls like so: 
+
+`....netlify.app/blog/2021-02-23-manual_add/`
+
+instead of 
+
+`....netlify.app/_posts/blog/2021-02-23-manual_add/`.
+
+Also means our folder structure is simpler too.
+
+**You can keep it using the other way if you would prefer**
+
+----
 
