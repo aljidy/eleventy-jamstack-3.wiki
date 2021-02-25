@@ -2,7 +2,7 @@
 
 The docs will tell you to do almost everything - [Docs link](https://www.netlifycms.org/docs/add-to-your-site/) but there's a couple bits that are left out. 
 
-## [IMPORTANT: Couple of 11ty Gotchas](#11ty_gotchas)
+## IMPORTANT: Couple of 11ty Gotchas
 
 In your 11ty config JS file `.eleventy.js`: 
 
