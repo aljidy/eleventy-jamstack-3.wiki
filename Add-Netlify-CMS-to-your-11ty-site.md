@@ -1,8 +1,8 @@
-# Add Netlify CMS to your 11ty site
+# Add Netlify CMS for your 11ty site
 
 The docs will tell you to do almost everything - [Docs link](https://www.netlifycms.org/docs/add-to-your-site/) but there's a couple bits that are left out. 
 
-## Couple of 11ty Gotchas
+## [IMPORTANT: Couple of 11ty Gotchas](#11ty_gotchas)
 
 In your 11ty config JS file `.eleventy.js`: 
 
@@ -297,7 +297,40 @@ So that's all the setup, now to add some content and test everything works!
 - If you start creating a new blog, you'll have to fill in all these field are required by default so you will have to fill them in for now (we will revisit that later) 
 - You can publish this post and it will now be available for a page to display on your site. 
 
-**So where is the blog/post we just wrote stored?**
+### So where is the blog/post we just wrote stored?
 
-If you check your repo on github.com (or fetch changes into your local repo using Github Desktop or Git CLI), you will see there's now a new commit that has been made for you, it will be in the format: 
+If you check your repo on github.com (or fetch changes into your local repo using Github Desktop or Git CLI), you will see there's now a new commit that has been made for you, it's message will be in the format: 
+
+> Create Blog “*`my_blog_post_title`*”
+
+where `Blog` is the name of the collection and the `my_blog_post_title` is the slug/filename (in this case it's our title).
+
+This is the magic that git connect does for us, it allows Netlify CMS to commit a file for whenever you add a new post.
+
+
+### Where's the page?
+
+So we've added a blog post via the CMS but where's the page on our 11ty site. 
+Well it's worth noting in everything we did above, we haven't added any links to any of these new blog posts in the rest of site like our navigation bar or the home page. 
+
+However there's a tool 11ty gives us to make it easier to find all the accessibile pages on our site.
+
+Everytime you save any content on your site (whilst using `npm start watch` or when you commit and push and Netlify deploys the site), 11ty generates a list of all the pages on your site and the links you have. 
+
+- Navigate to `page-list/` (either on localhost or netlify)
+- You should see a list of all the pages accessible on your site
+  - Because our collection is called blog, you should see a link something like `blog/example-blog/`
+
+**If you can see your the content you filled in the CMS in the page, that's great!**
+
+You will notice that we're missing the rating and the image that was part of the blog, we'll add that next. After that, we'll make it easier to access this collection's links (the blog pages in this example)
+
+# Displaying the correct content from Netlify CMS and more 
+
+
+## Adding the fields from CMS into our blog template page
+
+## Creating a list of all blog posts (collection posts) to our site
+
+
 
