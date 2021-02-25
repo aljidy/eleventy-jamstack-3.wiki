@@ -28,7 +28,7 @@ In your 11ty config JS file `.eleventy.js`:
 	- We'll need to also create this new layout, for now, make a copy of `layouts/post.njk` and rename to `blog.njk`
 
 
-*Right that's the weird bits out of the way, now we'll be going summarising the docs*
+*Right that's the weird bits out of the way, now we'll be going through the same as docs but summarised and simplified (and specific to 11ty)*
 
 
 ## Add CMS 
@@ -326,10 +326,112 @@ Everytime you save any content on your site (whilst using `npm start watch` or w
 You will notice that we're missing the rating and the image that was part of the blog, we'll add that next. After that, we'll make it easier to access this collection's links (the blog pages in this example)
 
 # Displaying the correct content from Netlify CMS and more 
-
+So on our blog page `/blog/example-blog/` we can see our title and body but not the image or the rating. That's because previously we created a new layout for our blog `layouts/blog.njk` but we haven't updated it to display any data that wasn't on the posts that came with 11ty. **Let's change that now!**
 
 ## Adding the fields from CMS into our blog template page
 
+- Open the `blog/example-blog.md` file in VSCode that the CMS created for us. Mine looks something like this: 
+
+```
+---
+layout: blog
+tags: blog
+title: Example blog
+date: 2021-02-23T20:50:03.743Z
+thumbnail: /images/uploads/octocat-1607465711272.png
+rating: 5
+---
+
+This is a 5 star post
+```
+#### What's going on here?
+
+So the most of the data from the fields in CMS in is the top part of the file, this is the front matter block. This allows us to simply have some data stored alongside our Markdown or HTML to make it easier to do templating. (We'll cover this simply but if you want to read more -  [11ty's docs on Front Matter](https://www.11ty.dev/docs/data-frontmatter/) )
+
+You might notice the `body` field is missing but that's just because it's actually not in the front matter block is the rest of the document. 
+
+- The `body` in this case is *This is a 5 star post*
+
+#### Where's the layout for this then?
+So you can see the first field, layout just has the value/string of `blog`, so how does it know which layout template to use? 
+
+Eariler we added the `eleventyConfig.addLayoutAlias("blog", "layouts/blog.njk");` to our `.eleventy.js` config file. This basically means when 11ty sees `layout: blog` it will substitute:
+
+- `blog` > `layouts/blog.njk` - so it can actually use the layout for this example blog
+
+**So now we know our layout is in `layouts/blog.njk` we can modify this template to show the data sorted in these fields.**
+
+### Showing data from our fields in our templates 
+
+- Open `layouts/blog.njk`, you should see something like this: 
+
+```
+---
+layout: layouts/base.njk
+templateClass: tmpl-post
+---
+<h1>{{ title }}</h1>
+
+{{ content | safe }}
+
+<hr>
+<ul>
+  {%- set nextPost = collections.posts | getNextCollectionItem(page) %}
+  {%- if nextPost %}<li>Next: <a href="{{ nextPost.url | url }}">{{ nextPost.data.title }}</a></li>{% endif %}
+  {%- set previousPost = collections.posts | getPreviousCollectionItem(page) %}
+  {%- if previousPost %}<li>Previous: <a href="{{ previousPost.url | url }}">{{ previousPost.data.title }}</a></li>{% endif %}
+</ul>
+```
+
+This is just what was copied over from post.
+
+- *(optional)* First, you might want to change `tmpl-post` to something like `tmpl-blog`
+	-  What this field does is add `tmpl-post`/`tmpl-blog` as a class to the `<main>` tag for the generated html to allow you to style it more easily
+     	-  Like so: `<main class="tmpl-post">`
+     	-  You can check this by inspect your pages and finding `<main` or by looking at the generated HTML if you're running NPM/11ty locally 
+
+- We can remove everything from `<hr>` to the `</ul>`, this is just for displaying the next and previous post but this is isn't relevent as this is a blog not a post
+
+#### Adding the rating into the template
+	-  So just below the `<h1>` you can add the following:
+```
+<p>
+  <span style="font-weight: bold;">Rating:</span>
+  {{ rating }}
+</p>
+```
+
+- For the the example blog above the in the front matter we had `rating: 5`, in this case the `{{ rating }}` would be substitued for `"5"`
+
+So that's a simple example, now for a little bit more with templating
+
+#### Adding the image
+Looking again at our Front Matter block for example, we can see there's `thumbnail: /images/uploads/octocat-1607465711272.png` so we can use this to display images on these pages. 
+
+So we can add the following below our content:
+
+`<img src="{{ thumbnail | url }}"/>`
+
+which results in the following: 
+`<img src="/images/uploads/octocat-1607465711272.png">`
+
+**So what's the `| url` about?**
+This one of 11ty's filters (there are also Nunjucks filters too) which modify the data passed into a templating block. This one here [(from docs)](https://www.11ty.dev/docs/filters/url/):
+
+>  Works with the pathPrefix configuration option to properly normalize absolute paths in your content with the pathPrefix added. Useful if you host your site on GitHub Pages, which normally live in a subdirectory, e.g. https://11ty.github.io/eleventy-base-blog/. We set pathPrefix: "/eleventy-base-blog/" and our absolute links all have this prepended to the beginning.
+
+> If you don’t need pathPrefix (or don’t ever plan on moving your site’s top-level directory structure), you probably don’t need to use the url filter.
+
+It also provides some samples of how it transforms the URLs on the doc page.
+
+So whilst it might not be needed, it doesn't harm and it future proofs your templates so that things don't break if your site structure changes in the future. 
+
+
+#### Checking it all works
+
+At this point, either run NPM or commit and push and check your blog pages look the way you expect with the new rating and image!      
+
+	
 ## Creating a list of all blog posts (collection posts) to our site
 
 
