@@ -27,7 +27,6 @@ In your 11ty config JS file `.eleventy.js`:
     - `    eleventyConfig.addLayoutAlias("blog", "layouts/blog.njk");`
     - We'll need to also create this new layout, for now, make a copy of `layouts/post.njk` and rename to `blog.njk`
 
-
 *Right that's the weird bits out of the way, now we'll be going through the same as docs but summarised and simplified (and specific to 11ty)*
 
 
@@ -72,8 +71,8 @@ backend:
 **Make sure to change the branch value from master to main if that's what branch Netlify is listening to**
 (you can find it in your site settings under the deploy section, should be under this URL `https://app.netlify.com/sites/YOUR-SITE-NAME/settings/deploys`, where `YOUR-SITE-NAME` is something like `eloquent-wescoff-de8cf2`
 
-### Checking everything works at this point
 
+### Checking everything works at this point
 
 #### Checking with NPM
 
@@ -100,7 +99,7 @@ If you've got your `npm` commands working, you can check this works by:
 
 ##### Expected Errors
 
-If the `config.yml` is filled in correctly you should see something like: 
+If the `config.yml` is filled in correctly you should see something like:
 
 ```
 Error loading the CMS configuration
@@ -119,12 +118,14 @@ Check your config.yml file.
 -----
 
 ## Filling out the rest of the `admin/config.yml`
+
 **Note: Remember that the indenting/spaces at the start of the line are important in YAML (.yml) files so it's good to keep an eye out for that.**
 
 This part is taken from the ["**Media and Public Folders**" section of the docs](https://www.netlifycms.org/docs/add-to-your-site/#media-and-public-folders) if you're following along.
 
 ### Adding image support
-Netlify CMS makes it easy to upload images to our site and display them in the pages created by the CMS. 
+
+Netlify CMS makes it easy to upload images to our site and display them in the pages created by the CMS.
 
 In the `admin/config.yml` file, add in: (*without indenting*)
 
@@ -134,9 +135,10 @@ media_folder: "_site/images/uploads"
 public_folder: "/images/uploads"
 ```
 
-#### Checking everything works at this point 
-Similarily to the last step, it's good idea to check that this has been added correctly. 
-Visit your `/admin` page on your site again (either locally or on Netlify) and you should see that it won't be asking for `media_folder` or `media_libarary` anymore, these errors will disapear: 
+#### Checking everything works here
+
+Similarly to the last step, it's good idea to check that this has been added correctly.
+Visit your `/admin` page on your site again (either locally or on Netlify) and you should see that it won't be asking for `media_folder` or `media_library` anymore, these errors will disappear:
 
 ```
 config should have required property 'media_folder'
@@ -171,18 +173,19 @@ collections:
       - {label: "Body", name: "body", widget: "markdown"}
 ```
 
-All theses fields are explained well in the docs, [strongly suggest you check there for what each of these properties do](https://www.netlifycms.org/docs/add-to-your-site/#collections) but the ones marked with ` - **`, I changed for the following reasons 
+All theses fields are explained well in the docs, [strongly suggest you check there for what each of these properties do](https://www.netlifycms.org/docs/add-to-your-site/#collections) but the ones marked with ` - **`, I changed for the following reasons
 
 #### Differences to docs (` - **`)
-You can see in the code above a couple propteries were add/changed from their values in the docs. 
+
+You can see in the code above a couple properties were add/changed from their values in the docs.
 
 - `folder: "blog"` rather than `folder: "_posts/blog"`
 
-The folder is used for the URL so this changes our posts to have this nicer shorter urls like so: 
+The folder is used for the URL so this changes our posts to have this nicer shorter urls like so:
 
 `....netlify.app/blog/2021-02-23-first_blog_post/`
 
-instead of 
+instead of
 
 `....netlify.app/_posts/blog/2021-02-23-first_blog_post/`.
 
@@ -194,11 +197,11 @@ Also means our folder structure is simpler too.
 
 - `slug: "{{slug}}"` rather than `slug: "{{year}}-{{month}}-{{day}}-{{slug}}"`
 
-So this `slug:` needs to be unique and is used for the filenames which will contain these posts. They are also used for URLs so the page urls end looking like: 
+So this `slug:` needs to be unique and is used for the filenames which will contain these posts. They are also used for URLs so the page urls end looking like:
 
 `....netlify.app/blog/first_blog_post/`
 
-instead of: 
+instead of:
 
 `....netlify.app/blog/2021-02-23-first_blog_post/`
 
@@ -210,14 +213,15 @@ instead of:
 - Added a new field for the posts, `      - {label: "Tags", name: "tags", widget: "hidden", default: "blog"}`
 
 
-This will just add the `tags: blog` field to each post. This wasn't covered in the lesson but this allows us to reference all of these posts as a collective, more on this later. 
+This will just add the `tags: blog` field to each post. This wasn't covered in the lesson but this allows us to reference all of these posts as a collective, more on this later.
 
 
-#### Checking everything works at this point 
-Similarily to before, it's good idea to check that this has been added correctly. 
-Visit your `/admin` page on your site again (either locally or on Netlify) and you should see that it won't be asking for `collections` anymore and you should be shown a page that says **Netlify CMS** now. 
+#### Checking everything works still
 
-Brillant, now we just need to an authentication solution so we can log in to the admin area of the site!
+Similarly to before, it's good idea to check that this has been added correctly.
+Visit your `/admin` page on your site again (either locally or on Netlify) and you should see that it won't be asking for `collections` anymore and you should be shown a page that says **Netlify CMS** now.
+
+Brilliant, now we just need to an authentication solution so we can log in to the admin area of the site!
 
 ---
 
@@ -227,11 +231,11 @@ Brillant, now we just need to an authentication solution so we can log in to the
 
 You can find all these settings at `https://app.netlify.com/sites/YOUR_SITE_NAME/settings/identity`
 
-Steps from the docs: 
+Steps from the docs:
 
-> From your site dashboard on Netlify: 
-> 
-> 1. Go to Settings > Identity, and select Enable Identity service. 
+> From your site dashboard on Netlify:
+>
+> 1. Go to Settings > Identity, and select Enable Identity service.
 > 2. Under Registration preferences, select Open or Invite only. In most cases, you want only invited users to access your CMS, but if you're just experimenting, you can leave it open for convenience.
 > 3. If you'd like to allow one-click login with services like Google and GitHub, check the boxes next to the services you'd like to use, under External providers.
 > 4. Scroll down to Services > Git Gateway, and click Enable Git Gateway. This authenticates with your Git host and generates an API access token. In this case, we're leaving the Roles field blank, which means any logged in user may access the CMS. For information on changing this, check the Netlify Identity documentation.
@@ -239,14 +243,14 @@ Steps from the docs:
 
 ### Important points:
 
-- Enabling external providers allows you to add login accounts more easily 
+- Enabling external providers allows you to add login accounts more easily
 - Git Gatway allows Netlify CMS to commit code (the CMS content/posts/pages) on your behalf
 
 
-## Adding the Identity Widget 
+## Adding the Identity Widget
 
-So we've set up the config for Authenication, we need to enable the frontend to talk to the backend.
-Netlify has made this easy for us, we just need to drop some JS into a couple pages. 
+So we've set up the config for Authentication, we need to enable the frontend to talk to the backend.
+Netlify has made this easy for us, we just need to drop some JS into a couple pages.
 
 The JS tag - `  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>`
 
@@ -267,12 +271,13 @@ The JS tag - `  <script src="https://identity.netlify.com/v1/netlify-identity-wi
 </body>
 </html>
 ```
-- Add the JS script to the head tag of your base template so the idnentiy widget is include everywhere
-  - This layout/template is found `_includes/layouts/base.njk`, it serves as the base template for every page on your site 
 
-	
+- Add the JS script to the head tag of your base template so the identity widget is include everywhere
+  - This layout/template is found `_includes/layouts/base.njk`, it serves as the base template for every page on your site
+
+
 - We also need to add a bit of javascript to just before the `</body>` on the base template page(`_includes/layouts/base.njk`) to handle what happens once our external provider authenticates us (it will redirect us to the `/admin` page)
-  -  The reason why it's placed towards the bottom of the page (rather than in the `head`), is so that it doesn't slow down the loading of any other resouces on the page ([read more here if this interesting](https://www.searchenginejournal.com/identify-reduce-render-blocking-resources/316365/))
+  -  The reason why it's placed towards the bottom of the page (rather than in the `head`), is so that it doesn't slow down the loading of any other resources on the page ([read more here if this interesting](https://www.searchenginejournal.com/identify-reduce-render-blocking-resources/316365/))
 
   
 ```js
@@ -287,21 +292,21 @@ The JS tag - `  <script src="https://identity.netlify.com/v1/netlify-identity-wi
     });
   }
 </script>
-```	
+```
 
-So that's all the setup, now to add some content and test everything works! 
+So that's all the setup, now to add some content and test everything works!
 
-## Adding content via the CMS 
+## Adding content via the CMS
 
 **We'll need to be running on the Netlify site for this so make sure you've committed and pushed all your changes**
 
-- Navigate to your CMS UI, at the /admin page, you should see a list of your collections, so far we've only added **Blog** so that's all there will be for now. 
-- If you start creating a new blog, you'll have to fill in all these field are required by default so you will have to fill them in for now (we will revisit that later) 
-- You can publish this post and it will now be available for a page to display on your site. 
+- Navigate to your CMS UI, at the /admin page, you should see a list of your collections, so far we've only added **Blog** so that's all there will be for now.
+- If you start creating a new blog, you'll have to fill in all these field are required by default so you will have to fill them in for now (we will revisit that later)
+- You can publish this post and it will now be available for a page to display on your site.
 
 ### So where is the blog/post we just wrote stored?
 
-If you check your repo on github.com (or fetch changes into your local repo using Github Desktop or Git CLI), you will see there's now a new commit that has been made for you, it's message will be in the format: 
+If you check your repo on github.com (or fetch changes into your local repo using Github Desktop or Git CLI), you will see there's now a new commit that has been made for you, it's message will be in the format:
 
 > Create Blog “*`my_blog_post_title`*”
 
@@ -312,12 +317,12 @@ This is the magic that git connect does for us, it allows Netlify CMS to commit 
 
 ### Where's the page?
 
-So we've added a blog post via the CMS but where's the page on our 11ty site. 
-Well it's worth noting in everything we did above, we haven't added any links to any of these new blog posts in the rest of site like our navigation bar or the home page. 
+So we've added a blog post via the CMS but where's the page on our 11ty site.
+Well it's worth noting in everything we did above, we haven't added any links to any of these new blog posts in the rest of site like our navigation bar or the home page.
 
 However there's a tool 11ty gives us to make it easier to find all the accessibile pages on our site.
 
-Everytime you save any content on your site (whilst using `npm start watch` or when you commit and push and Netlify deploys the site), 11ty generates a list of all the pages on your site and the links you have. 
+Everytime you save any content on your site (whilst using `npm start watch` or when you commit and push and Netlify deploys the site), 11ty generates a list of all the pages on your site and the links you have.
 
 - Navigate to `page-list/` (either on localhost or netlify)
 - You should see a list of all the pages accessible on your site
@@ -330,13 +335,13 @@ You will notice that we're missing the rating and the image that was part of the
 
 -----
 
-# Section 2 - Displaying the correct content from Netlify CMS and more 
+# Section 2 - Displaying the correct content from Netlify CMS and more
 
 So on our blog page `/blog/example-blog/` we can see our title and body but not the image or the rating. That's because previously we created a new layout for our blog `layouts/blog.njk` but we haven't updated it to display any data that wasn't on the posts that came with 11ty. **Let's change that now!**
 
 ## Adding the fields from CMS into our blog template page
 
-- Open the `blog/example-blog.md` file in VSCode that the CMS created for us. Mine looks something like this: 
+- Open the `blog/example-blog.md` file in VSCode that the CMS created for us. Mine looks something like this:
 
 ```
 ---
@@ -355,13 +360,13 @@ This is a 5 star post
 
 So the most of the data from the fields in CMS in is the top part of the file, this is the front matter block. This allows us to simply have some data stored alongside our Markdown or HTML to make it easier to do templating. (We'll cover this simply but if you want to read more -  [11ty's docs on Front Matter](https://www.11ty.dev/docs/data-frontmatter/) )
 
-You might notice the `body` field is missing but that's just because it's actually not in the front matter block is the rest of the document. 
+You might notice the `body` field is missing but that's just because it's actually not in the front matter block is the rest of the document.
 
 - The `body` in this case is *This is a 5 star post*
 
 ### Where's the layout for this then?
 
-So you can see the first field, layout just has the value/string of `blog`, so how does it know which layout template to use? 
+So you can see the first field, layout just has the value/string of `blog`, so how does it know which layout template to use?
 
 Eariler we added the `eleventyConfig.addLayoutAlias("blog", "layouts/blog.njk");` to our `.eleventy.js` config file. This basically means when 11ty sees `layout: blog` it will substitute:
 
@@ -369,9 +374,9 @@ Eariler we added the `eleventyConfig.addLayoutAlias("blog", "layouts/blog.njk");
 
 **So now we know our layout is in `layouts/blog.njk` we can modify this template to show the data sorted in these fields.**
 
-### Showing data from our fields in our templates 
+### Showing data from our fields in our templates
 
-- Open `layouts/blog.njk`, you should see something like this: 
+- Open `layouts/blog.njk`, you should see something like this:
 
 ```njk
 ---
@@ -396,9 +401,9 @@ This is just what was copied over from post.
 - *(optional)* First, you might want to change `tmpl-post` to something like `tmpl-blog`
   -  What this field does is add `tmpl-post`/`tmpl-blog` as a class to the `<main>` tag for the generated html to allow you to style it more easily
   -  Like so: `<main class="tmpl-post">`
-  -  You can check this by inspect your pages and finding `<main` or by looking at the generated HTML if you're running NPM/11ty locally 
+  -  You can check this by inspect your pages and finding `<main` or by looking at the generated HTML if you're running NPM/11ty locally
 
-- We can remove everything from `<hr>` to the `</ul>`, this is just for displaying the next and previous post but this is isn't relevent as this is a blog not a post
+- We can remove everything from `<hr>` to the `</ul>`, this is just for displaying the next and previous post but this is isn't relevant as this is a blog not a post
 
 #### Adding the rating into the template
 
@@ -411,50 +416,50 @@ This is just what was copied over from post.
 </p>
 ```
 
-- For the the example blog above the in the front matter we had `rating: 5`, in this case the `{{ rating }}` would be substitued for `"5"`
+- For the the example blog above the in the front matter we had `rating: 5`, in this case the `{{ rating }}` would be substituted for `"5"`
 
 So that's a simple example, now for a little bit more with templating
 
 #### Adding the image
 
-Looking again at our Front Matter block for example, we can see there's `thumbnail: /images/uploads/octocat-1607465711272.png` so we can use this to display images on these pages. 
+Looking again at our Front Matter block for example, we can see there's `thumbnail: /images/uploads/octocat-1607465711272.png` so we can use this to display images on these pages.
 
 So we can add the following below our content:
 
 `<img src="{{ thumbnail | url }}"/>`
 
-which results in the following: 
+which results in the following:
 `<img src="/images/uploads/octocat-1607465711272.png">`
 
 **So what's the `| url` about?**
 This one of 11ty's filters (there are also Nunjucks filters too) which modify the data passed into a templating block. This one here [(from docs)](https://www.11ty.dev/docs/filters/url/):
 
->  Works with the pathPrefix configuration option to properly normalize absolute paths in your content with the pathPrefix added. Useful if you host your site on GitHub Pages, which normally live in a subdirectory, e.g. https://11ty.github.io/eleventy-base-blog/. We set pathPrefix: "/eleventy-base-blog/" and our absolute links all have this prepended to the beginning.
+>  Works with the pathPrefix configuration option to properly normalize absolute paths in your content with the pathPrefix added. Useful if you host your site on GitHub Pages, which normally live in a subdirectory, e.g. <https://11ty.github.io/eleventy-base-blog/>. We set pathPrefix: "/eleventy-base-blog/" and our absolute links all have this prepended to the beginning.
 
 > If you don’t need pathPrefix (or don’t ever plan on moving your site’s top-level directory structure), you probably don’t need to use the url filter.
 
 It also provides some samples of how it transforms the URLs on the doc page.
 
-So whilst it might not be needed, it doesn't harm and it future proofs your templates so that things don't break if your site structure changes in the future. 
+So whilst it might not be needed, it doesn't harm and it future proofs your templates so that things don't break if your site structure changes in the future.
 
 
 #### Checking it all works
 
-At this point, either run NPM or commit and push and check your blog pages look the way you expect with the new rating and image!      
+At this point, either run NPM or commit and push and check your blog pages look the way you expect with the new rating and image!
 
-	
+
 ## Creating a list of all blog posts (collection posts) to our site
 
-At the moment, it's quite difficult to find our blog posts so let's make a page that will add a list of blog posts that will be generated for us. 
+At the moment, it's quite difficult to find our blog posts so let's make a page that will add a list of blog posts that will be generated for us.
 
 ### Add a page to contain all posts
 
-So we'll add a new page and add a link to it from the navigation bar. 
+So we'll add a new page and add a link to it from the navigation bar.
 
 *Note: there are many ways to create a new page, this is just one of them.*
 
 - Create a `blog.njk` file in the top level of your folder (next to `index.njk`).
-- Add this front matter section to the top of the file 
+- Add this front matter section to the top of the file
 
 ```yaml
 ---
@@ -466,22 +471,23 @@ eleventyNavigation:
 title: Blog list
 ---
 ```
-Let's break down what this is doing: 
+
+Let's break down what this is doing:
 
 - `permalink: /blog/` - Means that this page will live at *.com/blog
 - `eleventyNavigation` - Will add this to our nav bar
   - `key: Blog` - will give the link in the nav bar the name of blog
-  - `order: Latest` - Will put this as the last link 
+  - `order: Latest` - Will put this as the last link
 - `title: Blog list` will be used in the HTML as the title of the page
 
 **Make sure you can see a new page in your site from the main navigation**
 
-If you get a blank page (not the 404 - content not found one), you're all good 👍 Let's add some HTML so it's not blank. 
+If you get a blank page (not the 404 - content not found one), you're all good 👍 Let's add some HTML so it's not blank.
 
 
 ### Add HTML onto the page
 
-So first things first, we have a title defined in our data so lets add that here so our `blog.njk` looks like so: 
+So first things first, we have a title defined in our data so lets add that here so our `blog.njk` looks like so:
 
 ```njk
 ---
@@ -500,21 +506,21 @@ Now we have a heading on our page but that's not super useful.
 
 ### Adding a list of posts onto the page
 
-So we need to look through, our posts so we can grab the link and title for them. 
+So we need to look through, our posts so we can grab the link and title for them.
 
-11ty has a way of grouping sets of data together (like a list of pages/posts), these are called [Collections (read more about them on the docs)](https://www.11ty.dev/docs/collections/). 
+11ty has a way of grouping sets of data together (like a list of pages/posts), these are called [Collections (read more about them on the docs)](https://www.11ty.dev/docs/collections/).
 
-An easy way to make these is grouping relevant collections of pages with tags. Previously, we added the `tags` field to our blog posts with the CMS. This ended up adding `tags: blog` to frontmatter section of the blog. 
+An easy way to make these is grouping relevant collections of pages with tags. Previously, we added the `tags` field to our blog posts with the CMS. This ended up adding `tags: blog` to frontmatter section of the blog.
 
-This means that 11ty will automatically group all of the pages with the same values in a collection that can be accessed in template file (`.njk` files) with `{{collections.blog}}`. 
+This means that 11ty will automatically group all of the pages with the same values in a collection that can be accessed in template file (`.njk` files) with `{{collections.blog}}`.
 
-If you try and just and refrences this in a template like so: `<h1><{{collections.blog}}/h1>` you'll end up with some not very useful HTML like: `[object Object],[object Object]`.  That's because this is a Javascript object with multiple values so when it tries to convert it into human readable text we don't get much out. 
+If you try and just and refrences this in a template like so: `<h1><{{collections.blog}}/h1>` you'll end up with some not very useful HTML like: `[object Object],[object Object]`.  That's because this is a Javascript object with multiple values so when it tries to convert it into human readable text we don't get much out.
 
 **A more useful way of using collections**
 
-So we can use [Nunjuck's `for` loop](https://mozilla.github.io/nunjucks/templating.html#for) in order to look through in each entry in the list of blogs and grab relevant data. 
+So we can use [Nunjuck's `for` loop](https://mozilla.github.io/nunjucks/templating.html#for) in order to look through in each entry in the list of blogs and grab relevant data.
 
-So if we write something like this: 
+So if we write something like this:
 
 ```njk
 {% for blogpost in collections.blog%}
@@ -524,20 +530,20 @@ So if we write something like this:
 
 and it will loop over every page definied that has a tag of `blog` and then generate the HTML with the url for that page.
 
-Let's break this down a bit: 
+Let's break this down a bit:
 
-- So we use `{%` `%}` to wrap any logic(code) we use in Nunjucks (so that it's not read as plain text or HTML and isn't just put on the page 
-- `for blogpost in collections.blog` 
+- So we use `{%` `%}` to wrap any logic(code) we use in Nunjucks (so that it's not read as plain text or HTML and isn't just put on the page
+- `for blogpost in collections.blog`
   - So this is meant to be a nice way of writing a for loop in a way that is *'human-readable'*
-  - `for` is the keyword to say we're going to loop throught a list 
-    - `blogpost` is just varible name for each *thing*, in the list. We could call this whatever we want, `x`, `foo`, `thingy`. but it's best to make it the name of a singular object in the list of things: 
+  - `for` is the keyword to say we're going to loop throught a list
+    - `blogpost` is just varible name for each *thing*, in the list. We could call this whatever we want, `x`, `foo`, `thingy`. but it's best to make it the name of a singular object in the list of things:
       - `fruit` in `fruits`
         - `blogpost` in `blogs`
         - `article` in `articles` etc.
     - `in` is there as we're saying we want the `singular in list`
     - `collections.blog` is the list we want to look through. `collections` is a special keyword in **11ty** and we're looking at the `blog` list because all the relevant pages for us have that in their `tags` value.
-     	- Alternatively, if you had a group of pages on your site with the `tags` value of `recipes`, to loop through those you'd have to say `collection.recipes` 
-- We have to add an `{% endfor %}` after any HTML/code related to look through the list. 
+      - Alternatively, if you had a group of pages on your site with the `tags` value of `recipes`, to loop through those you'd have to say `collection.recipes`
+- We have to add an `{% endfor %}` after any HTML/code related to look through the list.
 
 
 **What if we want to get different data from our blog posts?**
@@ -555,13 +561,13 @@ rating: 5
 ---
 ```
 
-can be refrenced in our loop, in this case to access `title` or `rating`, we'd use 
-`{{ blogpost.data.title }}` and `{{ blogpost.data.rating }}`. 
+can be refrenced in our loop, in this case to access `title` or `rating`, we'd use
+`{{ blogpost.data.title }}` and `{{ blogpost.data.rating }}`.
 
 Everything in the **Front Matter** block is added into `data` so we can refrence it.
 You can read more about [**11ty**'s data keyword and how to populate it on the docs](https://www.11ty.dev/docs/data/).
 
-So if we wanted to add that to the HTML on our page we could write something like: 
+So if we wanted to add that to the HTML on our page we could write something like:
 
 ```njk
 {% for blogpost in collections.blog%}
@@ -571,7 +577,7 @@ So if we wanted to add that to the HTML on our page we could write something lik
 {%endfor%}
 ```
 
-That would generate: 
+That would generate:
 
 ```html
 <p>
