@@ -114,7 +114,7 @@ config should have required property 'collections'
 Check your config.yml file.
 ```
 
-**Nice job!**👌 Now to swat them away
+**Nice job!** 👌 Now to swat them away
 
 -----
 
@@ -402,8 +402,9 @@ This is just what was copied over from post.
 
 #### Adding the rating into the template
 
-	-  So just below the `<h1>` you can add the following:
-```
+-  So just below the `<h1>` you can add the following:
+
+```njk
 <p>
   <span style="font-weight: bold;">Rating:</span>
   {{ rating }}
@@ -455,7 +456,7 @@ So we'll add a new page and add a link to it from the navigation bar.
 - Create a `blog.njk` file in the top level of your folder (next to `index.njk`).
 - Add this front matter section to the top of the file 
 
-```
+```yaml
 ---
 layout: layouts/home.njk
 permalink: /blog/
@@ -482,7 +483,7 @@ If you get a blank page (not the 404 - content not found one), you're all good �
 
 So first things first, we have a title defined in our data so lets add that here so our `blog.njk` looks like so: 
 
-```
+```njk
 ---
 layout: layouts/home.njk
 permalink: /blog/
@@ -515,11 +516,12 @@ So we can use [Nunjuck's `for` loop](https://mozilla.github.io/nunjucks/templati
 
 So if we write something like this: 
 
-```
+```njk
 {% for blogpost in collections.blog%}
    <a href="{{blogpost.url}}">{{blogpost.url}}</a>
 {% endfor %}
 ```
+
 and it will loop over every page definied that has a tag of `blog` and then generate the HTML with the url for that page.
 
 Let's break this down a bit: 
@@ -561,18 +563,18 @@ You can read more about [**11ty**'s data keyword and how to populate it on the d
 
 So if we wanted to add that to the HTML on our page we could write something like: 
 
-```
+```njk
 {% for blogpost in collections.blog%}
-  <p>
+<p>
     {{blogpost.data.title}} - <a href="{{blogpost.url}}">{{blogpost.url}}</a> - {{blogpost.data.rating }} ⭐️
-  </p>
+</p>
 {%endfor%}
 ```
 
 That would generate: 
 
-```
+```html
 <p>
     Example blog  - <a href="blog/example-blog/">/blog/example-blog/</a> - 5 ⭐️
-  </p>
+</p>
 ```
