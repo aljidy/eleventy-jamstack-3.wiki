@@ -373,7 +373,7 @@ Eariler we added the `eleventyConfig.addLayoutAlias("blog", "layouts/blog.njk");
 
 - Open `layouts/blog.njk`, you should see something like this: 
 
-```
+```njk
 ---
 layout: layouts/base.njk
 templateClass: tmpl-post
