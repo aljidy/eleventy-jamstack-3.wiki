@@ -1,4 +1,4 @@
-# Add Netlify CMS for your 11ty site
+# Section 1 - Add Netlify CMS for your 11ty site
 
 The docs will tell you to do almost everything - [Docs link](https://www.netlifycms.org/docs/add-to-your-site/) but there's a couple bits that are left out. 
 
@@ -325,7 +325,10 @@ Everytime you save any content on your site (whilst using `npm start watch` or w
 
 You will notice that we're missing the rating and the image that was part of the blog, we'll add that next. After that, we'll make it easier to access this collection's links (the blog pages in this example)
 
-# Displaying the correct content from Netlify CMS and more 
+
+-----
+
+# Section 2 - Displaying the correct content from Netlify CMS and more 
 So on our blog page `/blog/example-blog/` we can see our title and body but not the image or the rating. That's because previously we created a new layout for our blog `layouts/blog.njk` but we haven't updated it to display any data that wasn't on the posts that came with 11ty. **Let's change that now!**
 
 ## Adding the fields from CMS into our blog template page
@@ -433,6 +436,137 @@ At this point, either run NPM or commit and push and check your blog pages look 
 
 	
 ## Creating a list of all blog posts (collection posts) to our site
+At the moment, it's quite difficult to find our blog posts so let's make a page that will add a list of blog posts that will be generated for us. 
+
+### Add a page to contain all posts
+So we'll add a new page and add a link to it from the navigation bar. 
+
+*Note: there are many ways to create a new page, this is just one of them.*
+
+- Create a `blog.njk` file in the top level of your folder (next to `index.njk`).
+- Add this front matter section to the top of the file 
+
+```
+---
+layout: layouts/home.njk
+permalink: /blog/
+eleventyNavigation:
+  key: Blog
+  order: Latest
+title: Blog list
+---
+```
+Let's break down what this is doing: 
+
+- `permalink: /blog/` - Means that this page will live at *.com/blog
+- `eleventyNavigation` - Will add this to our nav bar
+   - `key: Blog` - will give the link in the nav bar the name of blog
+   - `order: Latest` - Will put this as the last link 
+- `title: Blog list` will be used in the HTML as the title of the page
+
+**Make sure you can see a new page in your site from the main navigation**
+
+If you get a blank page (not the 404 - content not found one), you're all good 👍 Let's add some HTML so it's not blank. 
+
+
+### Add HTML onto the page
+So first things first, we have a title defined in our data so lets add that here so our `blog.njk` looks like so: 
+
+```
+---
+layout: layouts/home.njk
+permalink: /blog/
+eleventyNavigation:
+  key: Blog
+  order: Latest
+title: Blog list
+---
+
+<h1>{{title}}</h1>
+```
+
+Now we have a heading on our page but that's not super useful.
+
+### Adding a list of posts onto the page
+So we need to look through, our posts so we can grab the link and title for them. 
+
+11ty has a way of grouping sets of data together (like a list of pages/posts), these are called [Collections (read more about them on the docs)](https://www.11ty.dev/docs/collections/). 
+
+An easy way to make these is grouping relevant collections of pages with tags. Previously, we added the `tags` field to our blog posts with the CMS. This ended up adding `tags: blog` to frontmatter section of the blog. 
+
+This means that 11ty will automatically group all of the pages with the same values in a collection that can be accessed in template file (`.njk` files) with `{{collections.blog}}`. 
+
+If you try and just and refrences this in a template like so: `<h1><{{collections.blog}}/h1>` you'll end up with some not very useful HTML like: `[object Object],[object Object]`.  That's because this is a Javascript object with multiple values so when it tries to convert it into human readable text we don't get much out. 
+
+**A more useful way of using collections**
+
+So we can use [Nunjuck's `for` loop](https://mozilla.github.io/nunjucks/templating.html#for) in order to look through in each entry in the list of blogs and grab relevant data. 
+
+So if we write something like this: 
+
+```
+{% for blogpost in collections.blog%}
+   <a href="{{blogpost.url}}">{{blogpost.url}}</a>
+{% endfor %}
+```
+and it will loop over every page definied that has a tag of `blog` and then generate the HTML with the url for that page.
+
+Let's break this down a bit: 
+
+- So we use `{%` `%}` to wrap any logic(code) we use in Nunjucks (so that it's not read as plain text or HTML and isn't just put on the page 
+- `for blogpost in collections.blog` 
+	- So this is meant to be a nice way of writing a for loop in a way that is *'human-readable'*
+	- `for` is the keyword to say we're going to loop throught a list 
+	- `blogpost` is just varible name for each *thing*, in the list. We could call this whatever we want, `x`, `foo`, `thingy`. but it's best to make it the name of a singular object in the list of things: 
+      	- `fruit` in `fruits`
+      	- `blogpost` in `blogs`
+      	- `article` in `articles` etc.
+  	- `in` is there as we're saying we want the `singular in list`
+  	- `collections.blog` is the list we want to look through. `collections` is a special keyword in **11ty** and we're looking at the `blog` list because all the relevant pages for us have that in their `tags` value.
+     	- Alternatively, if you had a group of pages on your site with the `tags` value of `recipes`, to loop through those you'd have to say `collection.recipes` 
+- We have to add an `{% endfor %}` after any HTML/code related to look through the list. 
+
+
+**What if we want to get different data from our blog posts?**
+
+So all of the data that was in the front matter block for our blog:
+
+```
+---
+layout: blog
+tags: blog
+title: Example blog
+date: 2021-02-23T20:50:03.743Z
+thumbnail: /images/uploads/octocat-1607465711272.png
+rating: 5
+---
+```
+
+can be refrenced in our loop, in this case to access `title` or `rating`, we'd use 
+`{{ blogpost.data.title }}` and `{{ blogpost.data.rating }}`. 
+
+Everything in the **Front Matter** block is added into `data` so we can refrence it.
+You can read more about [**11ty**'s data keyword and how to populate it on the docs](https://www.11ty.dev/docs/data/).
+
+So if we wanted to add that to the HTML on our page we could write something like: 
+
+```
+{% for blogpost in collections.blog%}
+  <p>
+    {{blogpost.data.title}} - <a href="{{blogpost.url}}">{{blogpost.url}}</a> - {{blogpost.data.rating }} ⭐️
+  </p>
+{%endfor%}
+```
+
+That would generate: 
+
+```
+<p>
+    Example blog  - <a href="blog/example-blog/">/blog/example-blog/</a> - 5 ⭐️
+  </p>
+```
+
+
 
 
 
