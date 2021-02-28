@@ -544,7 +544,7 @@ Let's break this down a bit:
 
 So all of the data that was in the front matter block for our blog:
 
-```njk
+```yaml
 ---
 layout: blog
 tags: blog
