@@ -213,7 +213,7 @@ All theses fields are explained well in the docs, [strongly suggest you check th
 
 #### Differences to docs (` - **`)
 
-You can see in the code above a couple properties were add/changed from their values in the docs.
+You can see in the code above a couple of properties were add/changed from their values in the docs.
 
 - `folder: "blog"` rather than `folder: "_posts/blog"`
 
@@ -257,13 +257,13 @@ This will just add the `tags: blog` field to each post. This wasn't covered in t
 Similarly to before, it's good idea to check that this has been added correctly.
 Visit your `/admin` page on your site again (either locally or on Netlify) and you should see that it won't be asking for `collections` anymore and you should be shown a page that says **Netlify CMS** now.
 
-Brilliant, now we just need to an authentication solution so we can log in to the admin area of the site!
+Brilliant, now we just need to add an authentication solution so we can log in to the admin area of the site!
 
 ---
 
 ## Add Authentication
 
- Taken from this [section in the docs](https://www.netlifycms.org/docs/add-to-your-site/#authentication), we need to add an authentication solution so that we can access the CMS Ui/admin section of our site (we don't want just anyway to be able to get in.
+ Taken from this [section in the docs](https://www.netlifycms.org/docs/add-to-your-site/#authentication), we need to add an authentication solution so that we can access the CMS Ui/admin section of our site (we don't want just anyone to be able to get in).
 
 You can find all these settings at `https://app.netlify.com/sites/YOUR_SITE_NAME/settings/identity`
 
@@ -313,7 +313,7 @@ The JS tag - `  <script src="https://identity.netlify.com/v1/netlify-identity-wi
 
 
 - We also need to add a bit of javascript to just before the `</body>` on the base template page(`_includes/layouts/base.njk`) to handle what happens once our external provider authenticates us (it will redirect us to the `/admin` page)
-  -  The reason why it's placed towards the bottom of the page (rather than in the `head`), is so that it doesn't slow down the loading of any other resources on the page ([read more here if this interesting](https://www.searchenginejournal.com/identify-reduce-render-blocking-resources/316365/))
+  -  The reason why it's placed towards the bottom of the page (rather than in the `head`), is so that it doesn't slow down the loading of any other resources on the page ([read more here if this is interesting](https://www.searchenginejournal.com/identify-reduce-render-blocking-resources/316365/))
 
   
 ```js
@@ -356,7 +356,7 @@ This is the magic that git connect does for us, it allows Netlify CMS to commit 
 So we've added a blog post via the CMS but where's the page on our 11ty site.
 Well it's worth noting in everything we did above, we haven't added any links to any of these new blog posts in the rest of site like our navigation bar or the home page.
 
-However there's a tool 11ty gives us to make it easier to find all the accessibile pages on our site.
+However there's a tool 11ty gives us to make it easier to find all the accessible pages on our site.
 
 Everytime you save any content on your site (whilst using `npm start watch` or when you commit and push and Netlify deploys the site), 11ty generates a list of all the pages on your site and the links you have.
 
@@ -396,7 +396,7 @@ This is a 5 star post
 
 So the most of the data from the fields in CMS in is the top part of the file, this is the front matter block. This allows us to simply have some data stored alongside our Markdown or HTML to make it easier to do templating. (We'll cover this simply but if you want to read more -  [11ty's docs on Front Matter](https://www.11ty.dev/docs/data-frontmatter/) )
 
-You might notice the `body` field is missing but that's just because it's actually not in the front matter block is the rest of the document.
+You might notice the `body` field is missing but that's just because it's actually not in the front matter block, but is the rest of the document.
 
 - The `body` in this case is *This is a 5 star post*
 
@@ -542,7 +542,7 @@ Now we have a heading on our page but that's not super useful.
 
 ### Adding a list of posts onto the page
 
-So we need to look through, our posts so we can grab the link and title for them.
+So we need to look through our posts so we can grab the link and title for them.
 
 11ty has a way of grouping sets of data together (like a list of pages/posts), these are called [Collections (read more about them on the docs)](https://www.11ty.dev/docs/collections/).
 
