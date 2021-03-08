@@ -58,6 +58,8 @@ In your 11ty config JS file `.eleventy.js`:
 
 ---
 
+*Optional*
+
 - find the `eleventyConfig.addLayoutAlias("post", "layouts/post.njk");` line that should already be there
   - Copy that line and paste it below, rename the it so the layout alias is blog and so is the layout name, like so:
     - `    eleventyConfig.addLayoutAlias("blog", "layouts/blog.njk");`
