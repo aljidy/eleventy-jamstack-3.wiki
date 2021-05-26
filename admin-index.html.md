@@ -1,3 +1,4 @@
+```yml
 backend:
   name: git-gateway
   branch: master # Branch to update (optional; defaults to master)
@@ -18,3 +19,4 @@ collections:
       - {label: "Featured Image", name: "thumbnail", widget: "image"}
       - {label: "Rating (scale of 1-5)", name: "rating", widget: "number"}
       - {label: "Body", name: "body", widget: "markdown"}
+```
